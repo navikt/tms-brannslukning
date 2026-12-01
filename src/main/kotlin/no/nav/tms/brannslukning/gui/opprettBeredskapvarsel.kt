@@ -78,7 +78,7 @@ fun Route.opprettBeredskapvarsel(alertRepository: AlertRepository) {
                                 throw IllegalArgumentException("Ukjent innholdt i opplastet fil")
                             }
                         }
-                        part.dispose()
+                        part.release()
                     }
 
                     hendelse.parsedFile = parseIdentList(content)
