@@ -22,31 +22,34 @@ repositories {
 }
 
 dependencies {
+    implementation(managed.bundles.jackson)
+    implementation(managed.bundles.ktorClient)
+    implementation(managed.bundles.ktorServer)
 
-    implementation(managed.bundles.database)
-    implementation(managed.tms.commonLib.postgres)
-    implementation(managed.kotliQuery)
+    implementation(libs.tms.varsel.builder)
+    implementation(managed.caffeine)
+    implementation(managed.flyway.core)
+    implementation(managed.flyway.postgres)
+    implementation(managed.hikariCp)
     implementation(managed.kafka.clients)
     implementation(managed.kotlinLogging)
-    implementation(managed.bundles.ktorServer)
-    implementation(managed.ktor.server.html)
-    implementation(managed.bundles.ktorClient)
+    implementation(managed.kotliQuery)
     implementation(managed.ktor.serialization.jackson)
-    implementation(managed.bundles.jackson)
+    implementation(managed.ktor.server.html)
     implementation(managed.logback.encoder)
+    implementation(managed.postgresql)
+    implementation(managed.tms.commonLib.postgres)
     implementation(managed.tms.commonLib.teamLogger)
     implementation(managed.tms.commonLib.utils)
     implementation(managed.tms.kafka.application)
     implementation(managed.tms.ktorTokenSupport.entraId.verification)
 
-    implementation(libs.tms.varsel.builder)
-    implementation(libs.caffeine)
-
     testImplementation(managed.bundles.junit)
-    testImplementation(managed.mockk)
-    testImplementation(managed.bundles.testContainers)
-    testImplementation(managed.ktor.test.server)
     testImplementation(managed.bundles.kotest)
+    testImplementation(managed.bundles.testContainers)
+
+    testImplementation(managed.ktor.test.server)
+    testImplementation(managed.mockk)
     testImplementation(managed.tms.ktorTokenSupport.entraId.verificationMock)
 }
 
